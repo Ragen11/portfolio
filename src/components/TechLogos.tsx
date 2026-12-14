@@ -284,32 +284,11 @@ export const TECH_ITEMS: TechItem[] = [
     category: "Agentic AI IDE",
     usage: "AI-assisted full-stack engineering, portfolio build & agentic workflows.",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none">
-        <defs>
-          <linearGradient
-            id="agGrad"
-            x1="4"
-            y1="20"
-            x2="20"
-            y2="4"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#4285F4" />
-            <stop offset="48%" stopColor="#8B5CF6" />
-            <stop offset="82%" stopColor="#EC4899" />
-            <stop offset="100%" stopColor="#F59E0B" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M12 3.2c1.1 0 2 .65 2.55 1.8l5.55 11.9c.72 1.54-.38 3.2-2.02 2.84-2.16-.48-4.18-1.94-6.08-1.94s-3.92 1.46-6.08 1.94c-1.64.36-2.74-1.3-2.02-2.84L9.45 5C10 3.85 10.9 3.2 12 3.2Z"
-          fill="url(#agGrad)"
-        />
-        <path
-          d="M9.6 14.3c.75-.45 1.55-.72 2.4-.72s1.65.27 2.4.72L12 8.9l-2.4 5.4Z"
-          fill="#FFFFFF"
-          fillOpacity="0.92"
-        />
-      </svg>
+      <img
+        src="/images/logo-antigravity.png"
+        alt="Antigravity"
+        className="h-8 w-8 object-contain"
+      />
     ),
   },
 ];
