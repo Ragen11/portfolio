@@ -17,6 +17,7 @@ export interface ProjectMeta {
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
+  figmaUrl?: string;
   image?: string;
   order: number;
 }
@@ -51,6 +52,7 @@ export function getAllProjects(): ProjectMeta[] {
       techStack: Array.isArray(data.techStack) ? data.techStack.map(String) : [],
       githubUrl: data.githubUrl ? String(data.githubUrl) : undefined,
       liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
+      figmaUrl: data.figmaUrl ? String(data.figmaUrl) : undefined,
       image: data.image ? String(data.image) : undefined,
       order: Number(data.order ?? 99),
     };
@@ -79,6 +81,7 @@ export function getProjectBySlug(slug: string): ProjectWithContent | null {
     techStack: Array.isArray(data.techStack) ? data.techStack.map(String) : [],
     githubUrl: data.githubUrl ? String(data.githubUrl) : undefined,
     liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
+    figmaUrl: data.figmaUrl ? String(data.figmaUrl) : undefined,
     image: data.image ? String(data.image) : undefined,
     order: Number(data.order ?? 99),
     content,

@@ -1,37 +1,97 @@
 ---
 title: "Airbnb Big Data Pipeline (ETL vs ELT)"
-subtitle: "Comparative ETL (Python) and ELT (PostgreSQL) data engineering pipelines feeding a star schema warehouse and Power BI dashboard."
+subtitle: "End-to-end comparative ETL (Python) and ELT (PostgreSQL SQL) big data architecture feeding a Star Schema warehouse and Power BI executive dashboard."
 category: "Data & AI"
 role: "Data Engineer & BI Developer"
-period: "2025"
-highlight: "328,230 → 259,113 Clean Rows • Star Schema • Power BI"
-summary: "Merged two Kaggle Airbnb datasets, built and compared Python ETL and PostgreSQL ELT pipelines, designed a star schema warehouse, and built an interactive Power BI dashboard."
-techStack: ["Python", "Pandas", "PostgreSQL", "SQL", "ETL / ELT", "Star Schema", "Power BI"]
-image: "/images/airbnb-pipeline.svg"
+period: "2025 – 2026"
+highlight: "328,230 → 259,113 Clean Rows • Star Schema • Power BI ($323.89 Avg / 10.42M Reviews)"
+summary: "Integrated two Kaggle Airbnb datasets (328K+ raw rows), engineered and benchmarked Python ETL vs PostgreSQL ELT pipelines into a Star Schema warehouse, and built the Power BI analytical dashboard."
+techStack: ["Python", "Pandas", "Scikit-learn", "PostgreSQL", "SQL", "ETL / ELT", "Star Schema", "Power BI"]
+githubUrl: "https://github.com/Aizar-yzd/bigdata-final-project"
+liveUrl: "https://youtu.be/53Iyl18AdQ8"
+image: "/images/airbnb-dashboard.jpg"
 order: 4
 ---
 
 <MetricGrid
   items={[
-    { label: "Raw Rows", value: "328,230" },
-    { label: "Cleaned Rows", value: "259,113" },
-    { label: "Warehouse Schema", value: "Star Schema" },
-    { label: "BI Layer", value: "Power BI" },
+    { label: "Raw Merged Rows", value: "328,230" },
+    { label: "Validated Rows", value: "259,113" },
+    { label: "Total Reviews", value: "10.42M" },
+    { label: "Avg Nightly Price", value: "$323.89" },
   ]}
 />
 
 ## Problem Statement
 
-Airbnb listing data gathered from multiple sources contained missing values, duplicates, outliers, and inconsistent formats—making downstream analytics unreliable. The objective was to build both **ETL** and **ELT** pipelines and compare their workflows and trade-offs.
+Multi-source Airbnb home-sharing datasets suffer from inconsistent schemas, currency-formatted price strings (`$` and `,`), high missing-value rates, cross-source duplicate IDs, and extreme logical outliers (such as `minimum_nights` reaching `100,000,000` nights and `availability_365` exceeding `3,677` days).
 
-## Pipeline Architecture
+To turn this raw data into trustworthy business analytics—and evaluate architectural trade-offs firsthand—our 3-person Computer Engineering team at **Telkom University** designed and benchmarked **two parallel pipelines** (**ETL** in Python vs **ELT** in PostgreSQL) feeding a **Star Schema Data Warehouse** and a **Power BI** analytical dashboard.
+
+## Data Sources & Quality Audit
+
+Data was ingested programmatically from Kaggle using the `kagglehub` API:
+
+| Source | Dataset | Raw Rows | Columns | File Size | Time Span |
+| --- | --- | --- | --- | --- | --- |
+| Primary | `AB_US_2020.csv` (`kritikseth/us-airbnb-open-data`) | 226,030 | 17 | 34.41 MB | 2010–2020 |
+| Supporting | `Airbnb_Open_Data.csv` (`arianazmoudeh/airbnbopendata`) | 102,599 | 26 | 34.25 MB | 2012–2022 |
+| **Merged Raw** | Combined 17 aligned columns | **328,230** | **17** | — | **2010–2022** |
+| **Final Clean** | Enriched & validated warehouse dataset | **259,113** | **23** | 43.7+ MB | **2010–2022** |
+
+### Key Data Quality Findings Resolved
+
+- **Missing Values (14 columns):** Dropped `neighbourhood_group` (115,874 nulls) and `city` (102,200 nulls) in ETL due to excessive sparsity, and dropped remaining sparse null rows to preserve record integrity.
+- **Deduplication:** Removed **540 full duplicate rows** and **541 duplicate listing IDs** (`id` Primary Key, `host_id` Foreign Key).
+- **Type & Format Parsing:** Stripped currency symbols (`$`) and thousand separators (`,`) from `price` strings and standardized timestamps via `pd.to_datetime()`.
+- **Business-Logic Outlier Filtering:** Bounded `minimum_nights` to `1–365` days and `availability_365` to `0–365` days while retaining legitimate high-value price variance for market segmentation.
+
+## Dual Pipeline Architecture
 
 ```text
-Extract (2 Kaggle Datasets) ──▶ Merge & Profile (328,230 rows) ──▶ ETL (Python) / ELT (PostgreSQL SQL) ──▶ Star Schema Warehouse ──▶ Power BI Dashboard
+Kaggle API (2 CSV Sources)
+   ├──▶ ETL Track (Python / Colab): Clean ─▶ Standardize ─▶ Feature Engineer ─▶ 6-Check Validator ─▶ PostgreSQL Star Schema
+   └──▶ ELT Track (PostgreSQL SQL): Raw TEXT Load (`raw`) ─▶ SQL Merge & Cast ─▶ Percentile Clean (`staging`) ─▶ Granular Marts (`warehouse`)
+                                                                                                         │
+                                                                                                         ▼
+                                                                                     Microsoft Power BI Executive Dashboard
 ```
 
-## Key Contributions
+### ETL Feature Engineering & Automated Quality Gate
 
-- **ETL Transformation (Python):** Contributed to data cleaning, standardization, normalization, and feature encoding in Pandas, reducing 328,230 raw rows to 259,113 validated rows across 23 structured columns.
-- **Star Schema Data Warehouse (PostgreSQL):** Collaborated as a team to model analytical tables into `fact_listing`, `dim_host`, and `dim_property`.
-- **Interactive Power BI Dashboard:** Designed and built the interactive Power BI reporting layer directly on top of the PostgreSQL warehouse to track listing growth trends, price distributions, property-type averages, and geographic spread.
+In the Python ETL pipeline, raw columns were normalized to `snake_case`, scaled via `RobustScaler` (`price_norm`, `number_of_reviews_norm`), encoded via `LabelEncoder` (`room_type_encoded`), and enriched with **5 analytical features**:
+
+- `min_stay_cost` — Minimum booking cost (`price × minimum_nights`)
+- `price_segment` — Quartile-based market tier via `pd.qcut(price, 4)` (`Budget`, `Mid-Range`, `Premium`, `Luxury`)
+- `availability_rate` — Annual listing activity ratio (`availability_365 / 365`)
+- `price_vs_neighbourhood_ratio` — Listing price relative to its neighbourhood mean
+- `host_scale_category` — `Single Host` (1 listing), `Small Multi-Host` (2–5), and `Professional Host` (>5)
+
+Before loading via `.to_sql()` into the PostgreSQL Star Schema (`fact_listing`, `dim_host`, `dim_property`), the pipeline ran an **automated 6-step Data Quality Validation gate** checking Uniqueness, Nulls, Business Ranges, Datatypes, Foreign-Key Referential Integrity, and Non-Negative Price Distribution.
+
+### ELT In-Warehouse SQL Transformations
+
+The parallel ELT track loaded raw unmodified columns as `TEXT` into PostgreSQL `raw` tables (`ab_us_2020_raw`, `airbnb_open_data_raw`), merged via `UNION ALL` (`02_merge_data.sql`), cast safely (`03_fix_type_column.sql`), clipped statistical outliers at the 1st–99th percentiles (`staging.airbnb_cleaned_final`), and materialized three analytical tables: `warehouse.fe_listing`, `warehouse.fe_host_agg`, and `warehouse.fe_location_agg`.
+
+## Comparative Analysis: ETL vs ELT
+
+| Dimension | ETL (Python / Pandas) | ELT (PostgreSQL SQL) |
+| --- | --- | --- |
+| **Data Quality Control** | Strict gatekeeping before warehouse load; ideal for stable production BI. | Staged transparency across `raw` → `staging` → `warehouse` schemas. |
+| **Iteration Flexibility** | Lower — rule changes require re-running Python scripts and reloading tables. | Higher — transformations re-run directly in SQL without re-ingesting raw CSVs. |
+| **Scalability** | Constrained by Python/Colab runtime RAM. | Leverages PostgreSQL query optimizer for large joins, deduplication, and `GROUP BY`. |
+| **Statistical Tooling** | Native access to `Scikit-learn` (`RobustScaler`, `LabelEncoder`). | Stronger auditability and lineage via modular SQL scripts. |
+
+## Power BI Executive Dashboard & Insights
+
+Connected directly to the local PostgreSQL Star Schema (`Import` mode), the single-screen dashboard surfaces:
+
+- **Core KPIs:** `259.113K` listings, `$323.89` average nightly price, and `10.42M` cumulative reviews.
+- **Historical Listing Growth:** Flat growth prior to 2015 followed by an exponential surge peaking in **2019–2020**.
+- **Balanced Market Segments:** Quartile segmentation splits supply evenly (~25% or ~64.6K–64.9K listings each across *Budget*, *Mid-Range*, *Premium*, and *Luxury*).
+- **Pricing & Room-Type Insights:** Clear linear correlation between privacy and nightly price (*Entire home/apt* highest above `$300`, followed by *Private room*, *Hotel room*, and *Shared room*), with a right-skewed histogram concentrated in the **$50–$150** affordable tier.
+- **Interactive Slicers:** Dynamic cross-filtering by `neighbourhood`, `price` range slider (`$0–$24,999`), and `room_type`, paired with a North America geospatial map.
+
+<Callout title="My Specific Role (3-Person Team)">
+  I served as the primary owner of the **Power BI Analytical Dashboard** (design, visual hierarchy, interactive slicers, and PostgreSQL Star Schema integration) and contributed directly to the **Python ETL Transformation** stage (cleaning, standardization, normalization, encoding, and feature engineering).
+</Callout>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, BookOpen, ExternalLink, Figma, Github } from "lucide-react";
 import type { ProjectCategory, ProjectMeta } from "@/lib/projects";
 import { FadeIn } from "./MotionPrimitives";
 
@@ -100,7 +100,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="h-52 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </Link>
                   ) : (
@@ -171,6 +171,16 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
                         className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-900"
                       >
                         <Github className="h-3.5 w-3.5" /> Code
+                      </a>
+                    ) : null}
+                    {project.figmaUrl ? (
+                      <a
+                        href={project.figmaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-900"
+                      >
+                        <Figma className="h-3.5 w-3.5" /> Figma
                       </a>
                     ) : null}
                     {project.liveUrl ? (

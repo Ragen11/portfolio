@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ExternalLink, Figma, Github } from "lucide-react";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 import { Callout, ImageFrame, MetricGrid } from "@/components/MdxComponents";
 
@@ -76,6 +76,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 className="inline-flex items-center gap-2 rounded-full bg-[#292929] px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
               >
                 Live Demo <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            ) : null}
+            {project.figmaUrl ? (
+              <a
+                href={project.figmaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#292929] px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+              >
+                <Figma className="h-3.5 w-3.5" /> View Figma Design{" "}
+                <ExternalLink className="h-3.5 w-3.5" />
               </a>
             ) : null}
             {project.githubUrl ? (
