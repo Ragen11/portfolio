@@ -128,6 +128,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <MDXRemote
             source={project.content}
             options={{
+              blockJS: false,
+              blockDangerousJS: true,
               mdxOptions: {
                 remarkPlugins: [remarkGfm],
               },

@@ -5,7 +5,8 @@ interface MetricItem {
   value: string;
 }
 
-export function MetricGrid({ items }: { items: MetricItem[] }) {
+export function MetricGrid({ items = [] }: { items?: MetricItem[] }) {
+  if (!items.length) return null;
   return (
     <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {items.map((item) => (
