@@ -200,16 +200,11 @@ export const TECH_ITEMS: TechItem[] = [
     category: "Backend & Realtime",
     usage: "Realtime telemetry & role-based auth replacing polling in Clactify.",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none">
-        <path
-          d="M13.3 21.1c-.5.6-1.5.3-1.5-.5v-7.4h7.5c1.1 0 1.7 1.3 1 2.2l-7 5.7Z"
-          fill="#3ECF8E"
-        />
-        <path
-          d="M10.7 2.9c.5-.6 1.5-.3 1.5.5v7.4H4.7c-1.1 0-1.7-1.3-1-2.2l7-5.7Z"
-          fill="#24B47E"
-        />
-      </svg>
+      <img
+        src="/images/logo-supabase.webp"
+        alt="Supabase"
+        className="h-7 w-7 object-contain"
+      />
     ),
   },
   {
