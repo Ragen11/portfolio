@@ -279,7 +279,7 @@ export function HeroSection() {
             }}
             className="order-1 flex justify-center lg:order-2"
           >
-            <div className="relative flex w-full items-end justify-center">
+            <div className="relative flex w-full items-end justify-center border-b border-zinc-700/70 lg:border-b-0">
               {/* Subtle architectural orbital rings framing the cutout portrait */}
               <div
                 aria-hidden="true"

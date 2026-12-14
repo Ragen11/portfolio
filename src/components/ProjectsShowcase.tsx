@@ -45,7 +45,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
             </div>
 
             {/* Animated Filter Tabs */}
-            <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-zinc-200 bg-white p-1.5 shadow-xs">
+            <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-xs sm:rounded-full">
               {FILTERS.map((cat) => {
                 const isActive = active === cat;
                 return (
