@@ -453,6 +453,22 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
         ],
       },
       {
+        name: "Antigravity",
+        domain: "UI/UX & AI-Assisted Workflow",
+        summary:
+          "Used agentic AI workflows to architect, iterate, document, and deploy full-stack Next.js web projects and automation.",
+        projects: [
+          {
+            title: "Clactify Dashboard",
+            href: "/projects/clactify-dashboard",
+          },
+          {
+            title: "QR Self-Order Cafe App",
+            href: "/projects/qr-self-order-cafe",
+          },
+        ],
+      },
+      {
         name: "Spec-Driven Prompting",
         domain: "UI/UX & AI-Assisted Workflow",
         summary:
