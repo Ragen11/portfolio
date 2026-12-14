@@ -1,0 +1,38 @@
+---
+title: "Used Car Price Prediction (XGBoost + Streamlit)"
+subtitle: "Interactive Python machine learning web app predicting used car prices using a trained XGBoost regression model."
+category: "Data & AI"
+role: "ML Developer"
+period: "2025"
+highlight: "XGBoost 2.1.4 • Scikit-learn 1.6.1 • Streamlit Inference"
+summary: "Built a serialized XGBoost regression inference app wrapped in an interactive Streamlit UI for real-time car price estimation."
+techStack: ["Python", "XGBoost", "Scikit-learn", "Pandas", "NumPy", "Joblib", "Streamlit"]
+githubUrl: "https://github.com/Ragen11/UASDS"
+image: "/images/uasds-car-price.svg"
+order: 8
+---
+
+<MetricGrid
+  items={[
+    { label: "Algorithm", value: "XGBoost" },
+    { label: "UI Layer", value: "Streamlit" },
+    { label: "Serialization", value: "Joblib (.pkl)" },
+    { label: "Language", value: "Python" },
+  ]}
+/>
+
+## Overview
+
+A Python machine learning application built with **XGBoost**, **Scikit-learn**, and **Streamlit** to predict used car prices interactively from user-supplied vehicle specifications.
+
+## Inference Flow
+
+```text
+User Input (Streamlit UI) ──▶ Pandas / NumPy Feature Prep ──▶ Pre-trained XGBoost Regressor (.pkl) ──▶ Predicted Car Price
+```
+
+## Repository Contents
+
+- `car_price_prediction.py` — Streamlit application for interactive car price inference
+- `car_price_xgboost_model.pkl` — Serialized XGBoost model loaded via `joblib`
+- `requirements.txt` — Pinned Python dependencies (`streamlit`, `pandas`, `numpy`, `joblib`, `scikit-learn==1.6.1`, `xgboost==2.1.4`)

@@ -1,0 +1,40 @@
+---
+title: "Automatic PII Classification System"
+subtitle: "Automated Personally Identifiable Information (PII) classification pipeline combining IndoBERT fine-tuning and regex rules at PT Telkom Indonesia Tbk."
+category: "Data & AI"
+role: "Data Science Intern"
+period: "Jun – Aug 2025"
+highlight: "290,230 Records • 13 Sources • IndoBERT-base-p1 + Regex Hybrid"
+summary: "Consolidated 13 datasets into 290,230 records and benchmarked XGBoost, Logistic Regression, IndoBERT-base-p1, and IndoT5 to replace manual PII identification."
+techStack: ["Python", "IndoBERT", "XGBoost", "Scikit-learn", "Regex", "Google Colab"]
+image: "/images/telkom-pii.svg"
+order: 2
+---
+
+<MetricGrid
+  items={[
+    { label: "Total Dataset", value: "290,230 Rows" },
+    { label: "Data Sources", value: "13 Sources" },
+    { label: "Models Benchmarked", value: "4 Models" },
+    { label: "Final Architecture", value: "IndoBERT + Regex" },
+  ]}
+/>
+
+## Problem Statement
+
+Within the IT Unit Enterprise & Analytic Platform Operation division at **PT Telkom Indonesia Tbk**, identifying Personally Identifiable Information (PII) was still performed manually—making the process slow and inconsistent across large data volumes.
+
+## Dataset & Pipeline
+
+Working in a 2-person team under supervisor guidance, we covered the full pipeline from dataset research and preprocessing to model training and final reporting:
+
+1. **Research & Consolidation:** Merged and cleaned **13 heterogeneous sources** into a unified dataset of **290,230 records**.
+2. **ML & Deep Learning Benchmark:** Evaluated 4 classification models across two paradigms:
+   - **Machine Learning:** XGBoost *(my implementation)* and Logistic Regression *(teammate)*
+   - **Deep Learning (NLP):** `IndoBERT-base-p1` *(my fine-tuning)* and IndoT5 *(teammate)*
+3. **Unseen Input Validation:** Conducted manual testing on unseen inputs, which exposed overfitting in the XGBoost baseline (missing certain email and address patterns).
+4. **Hybrid System Development:** Combined regular expression (regex) rules with fine-tuned `IndoBERT-base-p1` to handle both pattern-based and context-dependent PII.
+
+## Key Result
+
+`IndoBERT-base-p1` outperformed all other models in team comparisons and manual testing on unseen inputs (accurately classifying names, phone numbers, identity numbers, emails, addresses, coordinates, birth dates, and non-PII text), and was selected as the final system model.

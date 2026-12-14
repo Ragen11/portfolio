@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#e4e4e7"/>
+  <!-- 3 Mobile Screens -->
+  <!-- Screen 1: Advanced Search -->
+  <rect x="70" y="54" width="248" height="492" rx="30" fill="#141415"/>
+  <rect x="82" y="66" width="224" height="468" rx="22" fill="#ffffff"/>
+  <rect x="82" y="66" width="224" height="64" rx="22" fill="#27272a"/>
+  <text x="104" y="106" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">TripEase — Hotel</text>
+  <rect x="102" y="152" width="184" height="156" rx="12" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="118" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#71717a">ADVANCED SEARCH</text>
+  <text x="118" y="210" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#141415">Bandung, Indonesia</text>
+  <text x="118" y="236" font-family="system-ui, sans-serif" font-size="11" fill="#52525b">10 Agu – 11 Agu • 1 Malam</text>
+  <text x="118" y="258" font-family="system-ui, sans-serif" font-size="11" fill="#52525b">1 Kamar, 1 Dewasa</text>
+  <rect x="118" y="274" width="152" height="26" rx="6" fill="#141415"/>
+  <text x="194" y="291" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">Cari Sekarang</text>
+
+  <!-- Screen 2: Interactive Map View -->
+  <rect x="356" y="34" width="248" height="532" rx="30" fill="#141415"/>
+  <rect x="368" y="46" width="224" height="508" rx="22" fill="#f4f4f5"/>
+  <rect x="368" y="46" width="224" height="58" rx="22" fill="#141415"/>
+  <text x="480" y="81" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Interactive Map View</text>
+  <!-- Map Grid Lines -->
+  <line x1="368" y1="180" x2="592" y2="220" stroke="#d4d4d8" stroke-width="3"/>
+  <line x1="420" y1="104" x2="460" y2="390" stroke="#d4d4d8" stroke-width="3"/>
+  <line x1="530" y1="104" x2="495" y2="390" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="444" y="190" width="84" height="28" rx="14" fill="#141415"/>
+  <text x="486" y="208" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Rp600k</text>
+  <rect x="396" y="256" width="76" height="26" rx="13" fill="#ffffff" stroke="#141415"/>
+  <text x="434" y="273" font-family="ui-monospace, monospace" font-size="10.5" fill="#141415" text-anchor="middle">Rp500k</text>
+
+  <rect x="386" y="388" width="188" height="142" rx="14" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="404" y="418" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#141415">Hotel STM</text>
+  <text x="404" y="438" font-family="ui-monospace, monospace" font-size="11" fill="#52525b">9.0/10 (10000) • Pasteur</text>
+  <rect x="404" y="454" width="44" height="20" rx="4" fill="#f4f4f5"/>
+  <text x="426" y="468" font-family="system-ui, sans-serif" font-size="10" fill="#141415" text-anchor="middle">WiFi</text>
+  <rect x="454" y="454" width="60" height="20" rx="4" fill="#f4f4f5"/>
+  <text x="484" y="468" font-family="system-ui, sans-serif" font-size="10" fill="#141415" text-anchor="middle">Sarapan</text>
+  <text x="404" y="508" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#141415">Rp 600.000 / malam</text>
+
+  <!-- Screen 3: Reviews & Design System -->
+  <rect x="642" y="54" width="248" height="492" rx="30" fill="#141415"/>
+  <rect x="654" y="66" width="224" height="468" rx="22" fill="#ffffff"/>
+  <rect x="654" y="66" width="224" height="64" rx="22" fill="#27272a"/>
+  <text x="674" y="106" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Traveler Reviews</text>
+  <rect x="674" y="150" width="184" height="84" rx="10" fill="#f4f4f5"/>
+  <text x="688" y="174" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#141415">Budi • 9.0/10</text>
+  <text x="688" y="196" font-family="system-ui, sans-serif" font-size="10.5" fill="#52525b">Ruangan bersih, pelayanan</text>
+  <text x="688" y="212" font-family="system-ui, sans-serif" font-size="10.5" fill="#52525b">bagus dan cepat.</text>
+
+  <rect x="674" y="248" width="184" height="84" rx="10" fill="#f4f4f5"/>
+  <text x="688" y="272" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#141415">Sisi • 9.0/10</text>
+  <text x="688" y="294" font-family="system-ui, sans-serif" font-size="10.5" fill="#52525b">Tempat sangat strategis,</text>
+  <text x="688" y="310" font-family="system-ui, sans-serif" font-size="10.5" fill="#52525b">makanan variatif.</text>
+
+  <rect x="674" y="458" width="184" height="42" rx="8" fill="#141415"/>
+  <text x="766" y="484" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Lanjut Pilih Kamar</text>
+</svg>

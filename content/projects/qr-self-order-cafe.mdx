@@ -1,0 +1,59 @@
+---
+title: "QR Self-Order Web App for a Cafe"
+subtitle: "Monorepo web platform enabling table-based QR self-ordering for cafe customers and live order queue management for staff."
+category: "Frontend"
+role: "Product Designer & Frontend Developer"
+period: "2026"
+highlight: "pnpm Monorepo • Live Order Queue • Excel/CSV Sales Export"
+summary: "Built a frictionless QR ordering experience for customers and a real-time cashier/staff dashboard using React, TypeScript, Tailwind CSS, TanStack Query, and Zustand."
+techStack: ["React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Zustand", "pnpm", "Docker Compose"]
+githubUrl: "https://github.com/Ragen11/cafe-order"
+image: "/images/cafe-order-preview.jpg"
+order: 3
+---
+
+<MetricGrid
+  items={[
+    { label: "Architecture", value: "pnpm Monorepo" },
+    { label: "Customer Auth", value: "Zero Login" },
+    { label: "Staff Alerts", value: "Live Queue + Sound" },
+    { label: "Reporting", value: "Excel / CSV Export" },
+  ]}
+/>
+
+## Problem & Solution
+
+The cafe has a reading room located far from the main counter. Customers who wanted to order had to leave their seats and walk over, interrupting the quiet atmosphere the space is meant to offer.
+
+**Solution:** Each table has its own QR code. Customers scan it to open the menu directly in their browser—no app download or account required—and place orders from their seat. Orders appear immediately on the cashier's screen.
+
+## Monorepo Architecture
+
+```text
+├── apps/
+│   ├── customer/   # Customer-facing QR self-order web app (React + TS + Vite)
+│   ├── dashboard/  # Staff & cashier management dashboard (React + TS + Vite)
+│   └── api/        # Backend API service
+├── docker-compose.yml
+└── pnpm-workspace.yaml
+```
+
+## What I Built
+
+### Customer App (`apps/customer`)
+- QR table-entry flow with zero login friction
+- Menu browsing with categories, photos, size/temperature variants, and clear "sold out" states
+- Cart state managed via **Zustand** and API caching synchronized via **TanStack React Query**
+
+### Staff & Cashier Dashboard (`apps/dashboard`)
+- Live order queue with sound alerts and full order history
+- Menu and product management with photo upload and instant availability toggles
+- Table & QR code management, cashier accounts, and a sales report page with **Excel/CSV export**
+
+## AI-Assisted Development Workflow
+
+Built this project with Claude as a development partner across four disciplined stages while owning all design and product decisions:
+1. **Planning:** Turning the SRS into a stack decision and stage-by-stage build plan.
+2. **Implementation:** Pair-programming each stage from the customer menu to the staff dashboard and reports.
+3. **Testing & Debugging:** Writing and fixing backend tests and resolving issues as they surfaced.
+4. **Iteration:** Building in small increments and reviewing the visual result after each stage.

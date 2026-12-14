@@ -1,0 +1,37 @@
+---
+title: "Airbnb Big Data Pipeline (ETL vs ELT)"
+subtitle: "Comparative ETL (Python) and ELT (PostgreSQL) data engineering pipelines feeding a star schema warehouse and Power BI dashboard."
+category: "Data & AI"
+role: "Data Engineer & BI Developer"
+period: "2025"
+highlight: "328,230 → 259,113 Clean Rows • Star Schema • Power BI"
+summary: "Merged two Kaggle Airbnb datasets, built and compared Python ETL and PostgreSQL ELT pipelines, designed a star schema warehouse, and built an interactive Power BI dashboard."
+techStack: ["Python", "Pandas", "PostgreSQL", "SQL", "ETL / ELT", "Star Schema", "Power BI"]
+image: "/images/airbnb-pipeline.svg"
+order: 4
+---
+
+<MetricGrid
+  items={[
+    { label: "Raw Rows", value: "328,230" },
+    { label: "Cleaned Rows", value: "259,113" },
+    { label: "Warehouse Schema", value: "Star Schema" },
+    { label: "BI Layer", value: "Power BI" },
+  ]}
+/>
+
+## Problem Statement
+
+Airbnb listing data gathered from multiple sources contained missing values, duplicates, outliers, and inconsistent formats—making downstream analytics unreliable. The objective was to build both **ETL** and **ELT** pipelines and compare their workflows and trade-offs.
+
+## Pipeline Architecture
+
+```text
+Extract (2 Kaggle Datasets) ──▶ Merge & Profile (328,230 rows) ──▶ ETL (Python) / ELT (PostgreSQL SQL) ──▶ Star Schema Warehouse ──▶ Power BI Dashboard
+```
+
+## Key Contributions
+
+- **ETL Transformation (Python):** Contributed to data cleaning, standardization, normalization, and feature encoding in Pandas, reducing 328,230 raw rows to 259,113 validated rows across 23 structured columns.
+- **Star Schema Data Warehouse (PostgreSQL):** Collaborated as a team to model analytical tables into `fact_listing`, `dim_host`, and `dim_property`.
+- **Interactive Power BI Dashboard:** Designed and built the interactive Power BI reporting layer directly on top of the PostgreSQL warehouse to track listing growth trends, price distributions, property-type averages, and geographic spread.

@@ -1,0 +1,46 @@
+---
+title: "Clactify — IoT/AI Classroom Activity Monitoring Dashboard"
+subtitle: "End-to-end UI/UX design and 9-page React + TypeScript frontend for an automated lecture monitoring and AI classification platform."
+category: "Frontend"
+role: "UI/UX Designer & Frontend Developer"
+period: "Sep 2025 – Jul 2026"
+highlight: "Passed Study Program UAT (June 17, 2026) • 9 Pages • Supabase Realtime"
+summary: "Designed in Figma and implemented in React, TypeScript, and Tailwind CSS with Supabase Realtime, FastAPI integration, RBAC, and traceable AI validation views."
+techStack: ["React 19", "TypeScript", "Tailwind CSS", "Supabase Realtime", "FastAPI", "Recharts", "Figma"]
+githubUrl: "https://github.com/Ragen11/web-iot-monitoring"
+liveUrl: "https://web-iot-monitoring.vercel.app"
+image: "/images/clactify-dashboard.png"
+order: 1
+---
+
+<MetricGrid
+  items={[
+    { label: "Dashboard Scope", value: "9 Pages" },
+    { label: "Frontend Stack", value: "React + TS" },
+    { label: "Data Sync", value: "Supabase Realtime" },
+    { label: "Validation", value: "UAT Passed" },
+  ]}
+/>
+
+## Problem Statement
+
+Learning evaluation in higher education often relies on subjective self-reporting, direct observation, or end-of-semester questionnaires. These methods make it difficult for lecturers and study programs to obtain objective, traceable data for improving teaching quality.
+
+## Partner Requirements & Design Decisions
+
+To meet stakeholder needs for the Computer Engineering Study Program:
+
+- **Informative & Exportable Overview:** Designed a dashboard featuring KPI cards, three chart types (activity distribution, lecturer attendance, and trend lines), and PDF-exportable evaluation reports.
+- **Traceable AI Validation:** Built a session monitoring detail view displaying the recorded session video alongside raw speech-to-text data so AI classification outputs can be audited and verified.
+- **Daily & Structured Schedules:** Designed dedicated Schedule Input, RPS Input, Monitoring Results, and Settings views in Figma prior to implementation.
+
+## Frontend Engineering Highlights
+
+- **9 Core Pages Implemented:** Translated custom Figma designs into responsive React + TypeScript + Tailwind CSS interfaces.
+- **Replacing Polling with Supabase Realtime:** Switched dashboard data synchronization from periodic HTTP polling to Supabase Realtime channels, reducing redundant HTTP requests while keeping monitoring states responsive.
+- **Role-Based Access Control (RBAC) & Session Hardening:** Built custom route guards (`AdminRoute` / `ProtectedRoute`) governing how different stakeholder roles query and view monitoring data, paired with login rate limiting and idle auto-logout (`react-idle-timer`).
+- **AI-Assisted Workflow:** Used Claude Code to accelerate frontend implementation following a structured loop (*Design in Figma → Spec & Prompt → Build with Claude Code → Review & Refine*) while maintaining full ownership of architecture, code review, and testing.
+
+<Callout title="Outcome — User Acceptance Testing (June 17, 2026)">
+Passed User Acceptance Testing (UAT) conducted by the Secretary of the Computer Engineering Study Program, Telkom University. All tested modules passed.
+</Callout>

@@ -1,0 +1,195 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, BookOpen, ExternalLink, Github } from "lucide-react";
+import type { ProjectCategory, ProjectMeta } from "@/lib/projects";
+import { FadeIn } from "./MotionPrimitives";
+
+const FILTERS: Array<"All" | ProjectCategory> = [
+  "All",
+  "Data & AI",
+  "Frontend",
+  "UI/UX",
+];
+
+export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
+  const [active, setActive] = useState<"All" | ProjectCategory>("All");
+
+  const filtered =
+    active === "All"
+      ? projects
+      : projects.filter((p) => p.category === active);
+
+  return (
+    <section
+      id="projects"
+      className="border-b border-zinc-300/80 bg-[#dcdce0] py-20"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <FadeIn>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">
+                Documented Case Studies
+              </p>
+              <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-[#292929] sm:text-4xl">
+                Selected Projects
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-zinc-600">
+                Each project includes full technical documentation covering the
+                problem statement, architecture, decisions, and measurable
+                outcomes.
+              </p>
+            </div>
+
+            {/* Animated Filter Tabs */}
+            <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-zinc-200 bg-white p-1.5 shadow-xs">
+              {FILTERS.map((cat) => {
+                const isActive = active === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActive(cat)}
+                    className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                      isActive
+                        ? "text-white"
+                        : "text-zinc-600 hover:text-zinc-900"
+                    }`}
+                  >
+                    {isActive ? (
+                      <motion.span
+                        layoutId="activeFilterPill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-full bg-[#292929]"
+                      />
+                    ) : null}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </FadeIn>
+
+        <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
+              <motion.article
+                key={project.slug}
+                layout
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.25 }}
+                whileHover={{ y: -4 }}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xs transition-shadow hover:border-zinc-300 hover:shadow-lg"
+              >
+                <div>
+                  {project.image ? (
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="block overflow-hidden border-b border-zinc-100 bg-zinc-50"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="h-52 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </Link>
+                  ) : (
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="flex h-36 items-end justify-between border-b border-zinc-100 bg-gradient-to-br from-zinc-200/80 via-zinc-100 to-white p-6"
+                    >
+                      <span className="rounded-full bg-[#383838] px-3 py-1 text-[11px] font-semibold text-white">
+                        {project.category}
+                      </span>
+                      <span className="text-xs font-medium text-zinc-500">
+                        {project.period}
+                      </span>
+                    </Link>
+                  )}
+
+                  <div className="p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-md bg-zinc-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-zinc-700">
+                        {project.category}
+                      </span>
+                      <span className="text-xs font-medium text-zinc-500">
+                        {project.role}
+                      </span>
+                    </div>
+
+                    <Link href={`/projects/${project.slug}`}>
+                      <h3 className="mt-3 text-xl font-bold text-[#292929] transition-colors group-hover:text-zinc-600">
+                        {project.title}
+                      </h3>
+                    </Link>
+                    <p className="mt-1 text-xs font-medium text-zinc-500">
+                      {project.highlight}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+                      {project.summary}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {project.techStack.slice(0, 6).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-6 py-3.5">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#292929] hover:underline"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    Read Documentation
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+
+                  <div className="flex items-center gap-3">
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-900"
+                      >
+                        <Github className="h-3.5 w-3.5" /> Code
+                      </a>
+                    ) : null}
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-900"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" /> Live
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
