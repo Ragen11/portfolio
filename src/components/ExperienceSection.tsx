@@ -50,7 +50,7 @@ const TIMELINE: TimelineEntry[] = [
     ],
     previews: [
       {
-        src: "/images/clactify-dashboard.png",
+        src: "/images/clactify-dashboard-thumb.png",
         alt: "Clactify IoT and AI classroom monitoring dashboard",
         caption: "Clactify Dashboard — UAT Approved (9 Pages)",
         href: "/projects/clactify-dashboard",
