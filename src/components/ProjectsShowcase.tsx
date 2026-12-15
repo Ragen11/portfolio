@@ -1,9 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, ExternalLink, Figma, Github } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Figma,
+  Github,
+} from "lucide-react";
 import type { ProjectCategory, ProjectMeta } from "@/lib/projects";
 import { FadeIn } from "./MotionPrimitives";
 
@@ -14,16 +22,46 @@ const FILTERS: Array<"All" | ProjectCategory> = [
   "UI/UX",
 ];
 
+const ITEMS_PER_PAGE = 4;
+
 export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<"All" | ProjectCategory>("All");
+  const [page, setPage] = useState(1);
 
   const filtered =
     active === "All"
       ? projects
       : projects.filter((p) => p.category === active);
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginated = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const handleFilterChange = (cat: "All" | ProjectCategory) => {
+    setActive(cat);
+    setPage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage));
+    if (clamped === safePage) return;
+    setPage(clamped);
+    // Gently scroll back to top of Selected Projects when changing pages
+    if (sectionRef.current) {
+      const top =
+        sectionRef.current.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  const rangeStart = filtered.length === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(startIndex + ITEMS_PER_PAGE, filtered.length);
+
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="border-b border-zinc-300/80 bg-[#dcdce0] py-20"
     >
@@ -52,7 +90,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setActive(cat)}
+                    onClick={() => handleFilterChange(cat)}
                     className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                       isActive
                         ? "text-white"
@@ -78,17 +116,20 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
           </div>
         </FadeIn>
 
-        <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${active}-${safePage}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 grid gap-6 md:grid-cols-2"
+          >
+            {paginated.map((project) => (
               <motion.article
                 key={project.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25 }}
                 whileHover={{ y: -4 }}
+                transition={{ duration: 0.2 }}
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xs transition-shadow hover:border-zinc-300 hover:shadow-lg"
               >
                 <div>
@@ -197,8 +238,82 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
                 </div>
               </motion.article>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Pagination Controls (4 per page) */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-zinc-300/90 pt-6 sm:flex-row">
+          <p className="font-mono text-xs text-zinc-600">
+            Showing{" "}
+            <span className="font-bold text-[#292929]">
+              {rangeStart}&ndash;{rangeEnd}
+            </span>{" "}
+            of{" "}
+            <span className="font-bold text-[#292929]">{filtered.length}</span>{" "}
+            projects
+          </p>
+
+          {totalPages > 1 ? (
+            <nav
+              aria-label="Projects pagination"
+              className="inline-flex items-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={safePage === 1}
+                className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-[#292929] transition-colors hover:border-[#292929] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Prev
+              </button>
+
+              <div className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-white p-1">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (num) => {
+                    const isCurrent = num === safePage;
+                    return (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => handlePageChange(num)}
+                        aria-current={isCurrent ? "page" : undefined}
+                        className={`relative h-8 w-8 rounded-full font-mono text-xs font-bold transition-colors ${
+                          isCurrent
+                            ? "text-white"
+                            : "text-zinc-600 hover:text-[#292929]"
+                        }`}
+                      >
+                        {isCurrent ? (
+                          <motion.span
+                            layoutId="activeProjectPage"
+                            transition={{
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 32,
+                            }}
+                            className="absolute inset-0 rounded-full bg-[#292929]"
+                          />
+                        ) : null}
+                        <span className="relative z-10">{num}</span>
+                      </button>
+                    );
+                  }
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={safePage === totalPages}
+                className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-[#292929] transition-colors hover:border-[#292929] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </nav>
+          ) : null}
+        </div>
       </div>
     </section>
   );
