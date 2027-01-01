@@ -1,0 +1,70 @@
+---
+title: "SehatHerbal — 3-App Herbal Clinic Ecosystem"
+subtitle: "Full-stack multi-app healthcare platform uniting a public clinic landing page, a mobile-first patient portal, and a doctor operations admin dashboard on Supabase."
+category: "Frontend"
+role: "Product Designer & Full-Stack Frontend Developer"
+period: "Dec 2026"
+highlight: "3 Integrated Web Apps (Landing, Patient, Admin) • Supabase Realtime & RBAC • Framer Motion + Lenis"
+summary: "Built a 3-application herbal clinic platform (public landing, 12-page mobile-first patient portal, and 6-page doctor/admin dashboard) sharing a unified Botanical Clinical Intelligence design system and real-time Supabase backend."
+techStack: ["React 18", "Vite", "Tailwind CSS", "Framer Motion", "Lenis", "Supabase Realtime", "React Router"]
+githubUrl: "https://github.com/Ragen11/sehat-herbal"
+image: "/images/sehat-herbal-preview.png"
+order: 1
+---
+
+<MetricGrid
+  items={[
+    { label: "Web Apps", value: "3 Modules" },
+    { label: "Patient Pages", value: "12 Screens" },
+    { label: "Admin Pages", value: "6 Views" },
+    { label: "Backend", value: "Supabase RT" },
+  ]}
+/>
+
+## Problem Statement
+
+Modern herbal clinics often split patient education, online doctor consultation, in-clinic booking, pharmacy sales, and clinic inventory across disconnected chat tools and spreadsheets. **SehatHerbal** unifies the entire clinical journey—from first discovery to prescription checkout and doctor operations—under one cohesive **Botanical Clinical Intelligence** design system and shared Supabase database.
+
+## System Architecture
+
+```text
+dr-herbal-Web/
+├── landing/   ──▶ Public clinic storefront (Realtime doctor status, catalog, monographs, FAQ)
+├── patient/   ──▶ Mobile-first patient portal (12 pages: chat, 1-click Rx to cart, booking, pharmacy)
+├── admin/     ──▶ Doctor & operations dashboard (6 pages: revenue/margin, Rx builder, queue, CMS)
+└── scripts/   ──▶ Utility scripts (demo data anonymization & article publishing)
+```
+
+All three frontend apps connect directly to a single **Supabase** backend using Row-Level Security / role validation, Realtime subscriptions, and PostgreSQL RPC functions (`available_slots`, `create_order`, `create_prescription`).
+
+## Core Modules Built
+
+### 1. Public Clinic Landing (`landing/`)
+
+Built with **React 18, Tailwind CSS, Framer Motion, and Lenis** smooth scrolling. Displays live *Doctor Online* status (`clinic_settings`), doctor credentials & SIP, weekly practice hours (`practice_schedules`), filterable herbal formulas, reviewed herb monographs (`herb_info`), health articles, and FAQs.
+
+<ImageFrame
+  src="/images/sehat-herbal-landing.jpg"
+  alt="SehatHerbal public clinic landing page hero"
+  caption="Public Landing Page: Editorial botanical aesthetic with live practice status, consultation pricing, and curated herbal catalog."
+/>
+
+### 2. Mobile-First Patient Portal (`patient/` — 12 Pages)
+
+Designed as an app-like mobile experience (448px centered frame on desktop) featuring:
+- **Home Dashboard:** Live doctor availability, active order progress tracker, quick service shortcuts, symptom/herb search (*Kunyit Putih*, *Temulawak*, *Jahe Merah*, *Sambiloto*), and educational articles.
+- **Realtime Online Consultation:** Live doctor-patient chat room with photo attachments and **1-click prescription-to-cart** conversion.
+- **Offline Booking & Pharmacy:** Dynamic open-slot lookup (`available_slots`), persistent per-account cart with guest auto-merge, delivery or clinic pickup checkout (`create_order`), encyclopedia, and FAQ chatbot assistant.
+
+<ImageFrame
+  src="/images/sehat-herbal-patient-consult.jpg"
+  alt="SehatHerbal mobile patient online consultation booking screen"
+  caption="Patient Portal — Online Consultation: Transparent doctor profile, SIP credentials, session pricing, and guided symptom intake."
+/>
+
+### 3. Doctor & Clinic Operations Dashboard (`admin/` — 6 Pages)
+
+Protected by Supabase role validation (`admin`), enabling clinic staff and doctors to run daily operations from one console:
+- **Overview & Financial Analytics:** Product + consultation revenue, gross profit margin, daily trends, top-selling products, today's queue, low-stock alerts, and **CSV export**.
+- **Realtime Chat & Prescription Builder:** Live consultation inbox paired with structured herbal prescription creation (`create_prescription`).
+- **Catalog, Queue & CMS:** Auto-numbered offline booking queue, product CRUD with `<canvas>` image cropping and COGS/margin tracking, practice schedule & holiday rules, article publishing, and chatbot knowledge administration.

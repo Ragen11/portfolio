@@ -187,6 +187,10 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
           "Built multi-page monitoring dashboards, QR self-order interfaces, and interactive component architectures.",
         projects: [
           {
+            title: "SehatHerbal Clinic Platform",
+            href: "/projects/sehat-herbal-platform",
+          },
+          {
             title: "Clactify Dashboard",
             href: "/projects/clactify-dashboard",
           },
@@ -230,6 +234,10 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
         summary:
           "Translated Figma design systems into clean, maintainable, responsive styling across web applications.",
         projects: [
+          {
+            title: "SehatHerbal Clinic Platform",
+            href: "/projects/sehat-herbal-platform",
+          },
           {
             title: "Clactify Dashboard",
             href: "/projects/clactify-dashboard",
@@ -280,8 +288,12 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
         name: "Supabase (Auth & Realtime)",
         domain: "Frontend & Web Development",
         summary:
-          "Replaced repetitive HTTP polling with Realtime subscriptions plus role-based auth guards.",
+          "Built Realtime chat, live order tracking, doctor availability streams, and RBAC auth guards.",
         projects: [
+          {
+            title: "SehatHerbal Clinic Platform",
+            href: "/projects/sehat-herbal-platform",
+          },
           {
             title: "Clactify Dashboard",
             href: "/projects/clactify-dashboard",
@@ -459,6 +471,10 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
           "Used agentic AI workflows to architect, iterate, document, and deploy full-stack Next.js web projects and automation.",
         projects: [
           {
+            title: "SehatHerbal Clinic Platform",
+            href: "/projects/sehat-herbal-platform",
+          },
+          {
             title: "Clactify Dashboard",
             href: "/projects/clactify-dashboard",
           },
@@ -486,6 +502,10 @@ const CAPABILITY_GROUPS: CapabilityGroup[] = [
         summary:
           "Maintained clean repositories, technical README documentation, and structured version control.",
         projects: [
+          {
+            title: "SehatHerbal Clinic Platform",
+            href: "/projects/sehat-herbal-platform",
+          },
           {
             title: "Clactify Dashboard",
             href: "/projects/clactify-dashboard",

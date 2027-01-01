@@ -7,7 +7,13 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import { ArrowRight, Github } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Github,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -22,65 +28,151 @@ interface ActivePopup {
   arrowShift: number;
 }
 
-type RoleLensKey = "overview" | "data-ai" | "product-web";
+interface HeroFeaturedItem {
+  slug: string;
+  track: string;
+  period: string;
+  title: string;
+  impact: string;
+  image: string;
+}
 
-const ROLE_LENSES: {
-  key: RoleLensKey;
-  label: string;
-  focusLabel: string;
-  focusLines: [string, string];
-  glanceLabel: string;
-  glanceLines: [string, string];
-}[] = [
+const LEFT_FEATURED: HeroFeaturedItem[] = [
   {
-    key: "overview",
-    label: "Overview",
-    focusLabel: "Core Focus",
-    focusLines: [
-      "Data Engineering & Applied AI",
-      "UI/UX Design & Frontend Web",
-    ],
-    glanceLabel: "At a Glance",
-    glanceLines: [
-      "Enterprise Data Science Internship",
-      "End-to-End Web & AI Product Delivery",
-    ],
+    slug: "sehat-herbal-platform",
+    track: "Product & Web",
+    period: "Dec 2026",
+    title: "SehatHerbal Clinic Platform",
+    impact: "3 integrated apps (Landing, Patient & Admin) on Supabase",
+    image: "/images/sehat-herbal-preview.png",
   },
   {
-    key: "data-ai",
-    label: "Data & AI",
-    focusLabel: "Data & ML Track",
-    focusLines: [
-      "ETL / ELT & Data Warehousing",
-      "NLP Fine-Tuning & Hybrid Models",
-    ],
-    glanceLabel: "Track Record",
-    glanceLines: [
-      "290K+ Enterprise Records Processed",
-      "Python, SQL, PostgreSQL & Power BI",
-    ],
+    slug: "clactify-dashboard",
+    track: "Product & Web",
+    period: "Sep 2025 – Jul 2026",
+    title: "Clactify IoT/AI Dashboard",
+    impact: "9 UAT-approved React & Supabase Realtime pages",
+    image: "/images/clactify-dashboard-thumb.png",
   },
   {
-    key: "product-web",
-    label: "Product & Web",
-    focusLabel: "Design & Engineering",
-    focusLines: [
-      "UX Research, Flows & Figma Systems",
-      "Responsive React & TypeScript Apps",
-    ],
-    glanceLabel: "Track Record",
-    glanceLines: [
-      "UI/UX Design Bootcamp Graduate",
-      "Realtime Dashboards & API Integration",
-    ],
+    slug: "qr-self-order-cafe",
+    track: "Product & Web",
+    period: "Nov 2026",
+    title: "QR Self-Order Cafe App",
+    impact: "Table QR ordering + live staff queue & CSV export",
+    image: "/images/cafe-order-preview.jpg",
   },
 ];
+
+const RIGHT_FEATURED: HeroFeaturedItem[] = [
+  {
+    slug: "telkom-pii-classification",
+    track: "Data & AI",
+    period: "Jun – Aug 2025",
+    title: "Automatic PII Classification",
+    impact: "290,230 records • IndoBERT + Regex hybrid pipeline",
+    image: "/images/telkom-pii.svg",
+  },
+  {
+    slug: "airbnb-big-data-pipeline",
+    track: "Data & AI",
+    period: "Nov 2025 – Jan 2026",
+    title: "Airbnb Big Data (ETL vs ELT)",
+    impact: "259K clean rows • Star Schema & Power BI dashboard",
+    image: "/images/airbnb-dashboard-thumb.png",
+  },
+];
+
+function HeroFeaturedCard({
+  items,
+  align = "left",
+}: {
+  items: HeroFeaturedItem[];
+  align?: "left" | "right";
+}) {
+  const [idx, setIdx] = useState(0);
+  const current = items[idx];
+
+  const prev = () => setIdx((i) => (i - 1 + items.length) % items.length);
+  const next = () => setIdx((i) => (i + 1) % items.length);
+
+  return (
+    <div className="w-full max-w-[330px] rounded-2xl border border-zinc-700/80 bg-[#323236]/85 p-3.5 text-left shadow-xl backdrop-blur-md transition-colors hover:border-zinc-500">
+      {/* Card Header + Switcher */}
+      <div className="mb-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          <span>{current.track}</span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <span className="mr-1 font-mono text-[10px] text-zinc-500">
+            0{idx + 1}/0{items.length}
+          </span>
+          <button
+            type="button"
+            onClick={prev}
+            aria-label={`Previous ${current.track} highlight`}
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label={`Next ${current.track} highlight`}
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Animated Card Body */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.slug}
+          initial={{ opacity: 0, x: align === "left" ? -8 : 8 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: align === "left" ? 8 : -8 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Link href={`/projects/${current.slug}`} className="group block">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-zinc-700/70 bg-zinc-900">
+              <img
+                src={current.image}
+                alt={current.title}
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+            </div>
+
+            <div className="mt-3 flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] font-medium text-zinc-400">
+                  {current.period}
+                </p>
+                <h3 className="mt-0.5 truncate text-sm font-bold tracking-tight text-white transition-colors group-hover:text-zinc-200">
+                  {current.title}
+                </h3>
+                <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
+                  {current.impact}
+                </p>
+              </div>
+              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition-all group-hover:border-white group-hover:bg-white group-hover:text-[#292929]">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </Link>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [activePopup, setActivePopup] = useState<ActivePopup | null>(null);
-  const [activeLens, setActiveLens] = useState<RoleLensKey>("overview");
 
   // Smooth GPU-only cursor spotlight across the Hero grid
   const rawMouseX = useMotionValue(-400);
@@ -121,9 +213,6 @@ export function HeroSection() {
       arrowShift: rawX - clampedX,
     });
   };
-
-  const currentLens =
-    ROLE_LENSES.find((l) => l.key === activeLens) ?? ROLE_LENSES[0];
 
   return (
     <section
@@ -173,7 +262,7 @@ export function HeroSection() {
 
       {/* Main Editorial Hero Composition */}
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-14 md:pt-20">
-        {/* Top Centered Editorial Name & Role Subtitle (Option 6) */}
+        {/* Top Centered Editorial Name & Role Subtitle */}
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -213,9 +302,9 @@ export function HeroSection() {
           </motion.p>
         </div>
 
-        {/* 3-Column Balanced Editorial Stage with Enlarged Centered Cutout Portrait */}
-        <div className="mt-6 grid items-end gap-8 lg:mt-4 lg:grid-cols-[1fr_minmax(350px,430px)_1fr] lg:gap-6">
-          {/* Left Side: Clear General Bio & Primary Actions */}
+        {/* 3-Column Balanced Editorial Stage: Left Featured Card | Centered Portrait | Right Featured Card */}
+        <div className="mt-8 grid items-end gap-8 lg:mt-6 lg:grid-cols-[1fr_minmax(340px,410px)_1fr] lg:gap-6">
+          {/* Left Side: Featured Product & Web Highlight + Primary CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -224,35 +313,21 @@ export function HeroSection() {
               delay: 0.16,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="order-2 pb-4 text-center lg:order-1 lg:pb-12 lg:text-left"
+            className="order-2 flex flex-col items-center pb-4 lg:order-1 lg:items-start lg:pb-10"
           >
-            <p className="mx-auto max-w-md text-sm leading-relaxed text-zinc-300 sm:text-[0.95rem] lg:mx-0">
-              Computer Engineering graduate from{" "}
-              <strong className="font-semibold text-white">
-                Telkom University
-              </strong>{" "}
-              (GPA 3.63/4.00) combining{" "}
-              <strong className="font-semibold text-white">
-                Data Engineering &amp; Applied AI
-              </strong>{" "}
-              with{" "}
-              <strong className="font-semibold text-white">
-                UI/UX &amp; Frontend Development
-              </strong>{" "}
-              to turn complex data into clean, practical web products.
-            </p>
+            <HeroFeaturedCard items={LEFT_FEATURED} align="left" />
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
               <Link
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#292929] shadow-sm transition-all hover:bg-zinc-200"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-[#292929] shadow-sm transition-all hover:bg-zinc-200 sm:text-sm"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white/10 sm:text-sm"
               >
                 Contact Me
               </Link>
@@ -295,13 +370,13 @@ export function HeroSection() {
                 width={869}
                 height={1159}
                 priority
-                sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 430px"
-                className="relative z-10 h-auto w-full max-w-[320px] select-none object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.55)] sm:max-w-[380px] lg:max-w-[430px]"
+                sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 410px"
+                className="relative z-10 h-auto w-full max-w-[320px] select-none object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.55)] sm:max-w-[380px] lg:max-w-[410px]"
               />
             </div>
           </motion.div>
 
-          {/* Right Side: Interactive Role Perspective Switcher (General, Recruiter-Friendly) */}
+          {/* Right Side: Featured Data & AI Highlight */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -310,74 +385,19 @@ export function HeroSection() {
               delay: 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="order-3 pb-10 text-center lg:pb-12 lg:text-right"
+            className="order-3 flex flex-col items-center pb-10 lg:items-end lg:pb-10"
           >
-            {/* Interactive Minimal Underline Tabs */}
-            <div className="mb-5 inline-flex items-center gap-4 border-b border-zinc-700/80 pb-2">
-              {ROLE_LENSES.map((lens) => {
-                const isSelected = activeLens === lens.key;
-                return (
-                  <button
-                    key={lens.key}
-                    type="button"
-                    onClick={() => setActiveLens(lens.key)}
-                    className={`relative pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
-                      isSelected
-                        ? "text-white"
-                        : "text-zinc-500 hover:text-zinc-300"
-                    }`}
-                  >
-                    {lens.label}
-                    {isSelected ? (
-                      <motion.span
-                        layoutId="heroLensUnderline"
-                        transition={{
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 32,
-                        }}
-                        className="absolute right-0 -bottom-[9px] left-0 h-[2px] bg-white"
-                      />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
+            <HeroFeaturedCard items={RIGHT_FEATURED} align="right" />
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentLens.key}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-4"
+            <div className="mt-5 flex h-10 items-center justify-center lg:justify-end">
+              <Link
+                href="#projects"
+                className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
               >
-                <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                    {currentLens.focusLabel}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-zinc-200">
-                    {currentLens.focusLines[0]}
-                    <br />
-                    {currentLens.focusLines[1]}
-                  </p>
-                </div>
-
-                <div className="mx-auto h-px w-16 bg-zinc-700 lg:mr-0 lg:ml-auto" />
-
-                <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                    {currentLens.glanceLabel}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-zinc-200">
-                    {currentLens.glanceLines[0]}
-                    <br />
-                    {currentLens.glanceLines[1]}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                <span>Browse all documented work</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
           </motion.div>
         </div>
       </div>

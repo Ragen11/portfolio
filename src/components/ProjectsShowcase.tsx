@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   BookOpen,
+  Calendar,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -163,8 +164,9 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
                       <span className="rounded-md bg-zinc-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-zinc-700">
                         {project.category}
                       </span>
-                      <span className="text-xs font-medium text-zinc-500">
-                        {project.role}
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-zinc-500">
+                        <Calendar className="h-3 w-3 text-zinc-400" />
+                        {project.period}
                       </span>
                     </div>
 
@@ -174,7 +176,7 @@ export function ProjectsShowcase({ projects }: { projects: ProjectMeta[] }) {
                       </h3>
                     </Link>
                     <p className="mt-1 text-xs font-medium text-zinc-500">
-                      {project.highlight}
+                      {project.role} &bull; {project.highlight}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-zinc-600">
                       {project.summary}
