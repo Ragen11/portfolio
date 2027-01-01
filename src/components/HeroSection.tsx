@@ -118,115 +118,177 @@ const RIGHT_FEATURED: HeroFeaturedItem[] = [
 
 function HeroFeaturedCard({
   items,
-  align = "left",
 }: {
   items: HeroFeaturedItem[];
   align?: "left" | "right";
 }) {
   const [idx, setIdx] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
-  const current = items[idx];
 
-  const prev = () => setIdx((i) => (i - 1 + items.length) % items.length);
-  const next = () => setIdx((i) => (i + 1) % items.length);
+  const count = items.length;
+  const current = items[idx];
+  const prevItem = items[(idx - 1 + count) % count];
+  const nextItem = items[(idx + 1) % count];
+
+  const prev = () => {
+    setDir(-1);
+    setIdx((i) => (i - 1 + count) % count);
+  };
+  const next = () => {
+    setDir(1);
+    setIdx((i) => (i + 1) % count);
+  };
+  const goTo = (target: number) => {
+    setDir(target >= idx ? 1 : -1);
+    setIdx(target);
+  };
 
   useEffect(() => {
-    if (paused || items.length <= 1) return;
+    if (paused || count <= 1) return;
     const timer = window.setTimeout(() => {
-      setIdx((i) => (i + 1) % items.length);
+      setDir(1);
+      setIdx((i) => (i + 1) % count);
     }, AUTO_ROTATE_MS);
     return () => window.clearTimeout(timer);
-  }, [idx, paused, items.length]);
+  }, [idx, paused, count]);
 
   return (
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="w-full max-w-[460px] overflow-hidden rounded-xl border border-zinc-700/80 bg-[#202023] text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors hover:border-zinc-500"
+      className="relative w-full max-w-[480px] px-5 sm:px-6"
     >
-      {/* Edge-to-Edge Enlarged Project Preview Image */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.slug}
-          initial={{ opacity: 0, x: align === "left" ? -10 : 10 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: align === "left" ? 10 : -10 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      {/* Left Peeking Shadow Card (Previous Project — clickable) */}
+      {count > 1 ? (
+        <button
+          type="button"
+          onClick={prev}
+          aria-label={`Previous project: ${prevItem.title}`}
+          title={`Previous: ${prevItem.title}`}
+          className="group/peek absolute top-4 bottom-4 left-0 right-12 z-0 origin-left -rotate-[1.8deg] overflow-hidden rounded-xl border border-zinc-700/60 bg-[#1a1a1d] opacity-60 shadow-[0_14px_35px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-x-1.5 hover:opacity-90 focus:outline-none"
         >
-          <Link href={`/projects/${current.slug}`} className="group block">
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
-              <img
-                src={current.image}
-                alt={current.title}
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
+          <img
+            src={prevItem.image}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-left opacity-70 blur-[0.4px] transition-all duration-300 group-hover/peek:opacity-90 group-hover/peek:blur-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#18181b]/75 via-[#18181b]/55 to-[#18181b]/85 transition-opacity group-hover/peek:opacity-65"
+          />
+        </button>
+      ) : null}
 
-            {/* Clean Editorial Caption Area (No AI dot badge) */}
-            <div className="border-t border-zinc-800 px-4 pt-3.5 pb-3">
-              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400">
-                <span className="font-semibold uppercase tracking-[0.14em] text-zinc-300">
-                  {current.track}
-                </span>
-                <span>{current.period}</span>
+      {/* Right Peeking Shadow Card (Next Project — clickable) */}
+      {count > 1 ? (
+        <button
+          type="button"
+          onClick={next}
+          aria-label={`Next project: ${nextItem.title}`}
+          title={`Next: ${nextItem.title}`}
+          className="group/peek absolute top-4 bottom-4 right-0 left-12 z-0 origin-right rotate-[1.8deg] overflow-hidden rounded-xl border border-zinc-700/60 bg-[#1a1a1d] opacity-60 shadow-[0_14px_35px_rgba(0,0,0,0.5)] transition-all duration-300 hover:translate-x-1.5 hover:opacity-90 focus:outline-none"
+        >
+          <img
+            src={nextItem.image}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-right opacity-70 blur-[0.4px] transition-all duration-300 group-hover/peek:opacity-90 group-hover/peek:blur-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#18181b]/75 via-[#18181b]/55 to-[#18181b]/85 transition-opacity group-hover/peek:opacity-65"
+          />
+        </button>
+      ) : null}
+
+      {/* Active Front Showcase Card */}
+      <div className="relative z-20 w-full overflow-hidden rounded-xl border border-zinc-700/85 bg-[#202023] text-left shadow-[0_26px_65px_rgba(0,0,0,0.65)] transition-colors hover:border-zinc-500">
+        {/* Edge-to-Edge Enlarged Project Preview Image */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={current.slug}
+            initial={{ opacity: 0, x: dir * 24, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: dir * -24, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link href={`/projects/${current.slug}`} className="group block">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
+                <img
+                  src={current.image}
+                  alt={current.title}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
 
-              <div className="mt-1.5 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="truncate text-base font-bold tracking-tight text-white transition-colors group-hover:text-zinc-200">
-                    {current.title}
-                  </h3>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
-                    {current.impact}
-                  </p>
+              {/* Clean Editorial Caption Area */}
+              <div className="border-t border-zinc-800 px-4 pt-3.5 pb-3">
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400">
+                  <span className="font-semibold uppercase tracking-[0.14em] text-zinc-300">
+                    {current.track}
+                  </span>
+                  <span>{current.period}</span>
                 </div>
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800/70 text-zinc-200 transition-all group-hover:border-white group-hover:bg-white group-hover:text-[#202023]">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+
+                <div className="mt-1.5 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-base font-bold tracking-tight text-white transition-colors group-hover:text-zinc-200">
+                      {current.title}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
+                      {current.impact}
+                    </p>
+                  </div>
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800/70 text-zinc-200 transition-all group-hover:border-white group-hover:bg-white group-hover:text-[#202023]">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
               </div>
-            </div>
-          </Link>
-        </motion.div>
-      </AnimatePresence>
+            </Link>
+          </motion.div>
+        </AnimatePresence>
 
-      {/* Minimal Footer Controls: Clickable Slide Dashes + Prev/Next */}
-      <div className="flex items-center justify-between border-t border-zinc-800/90 bg-[#1b1b1e] px-4 py-2">
-        <div className="flex items-center gap-1.5">
-          {items.map((item, i) => (
+        {/* Minimal Footer Controls: Clickable Slide Dashes + Prev/Next */}
+        <div className="flex items-center justify-between border-t border-zinc-800/90 bg-[#1b1b1e] px-4 py-2">
+          <div className="flex items-center gap-1.5">
+            {items.map((item, i) => (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Show ${item.title}`}
+                className={`h-1 rounded-full transition-all duration-300 ${
+                  i === idx
+                    ? "w-6 bg-white"
+                    : "w-2 bg-zinc-700 hover:bg-zinc-500"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1">
+            <span className="mr-1.5 font-mono text-[10px] text-zinc-500">
+              0{idx + 1} / 0{count}
+            </span>
             <button
-              key={item.slug}
               type="button"
-              onClick={() => setIdx(i)}
-              aria-label={`Show ${item.title}`}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                i === idx
-                  ? "w-6 bg-white"
-                  : "w-2 bg-zinc-700 hover:bg-zinc-500"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1">
-          <span className="mr-1.5 font-mono text-[10px] text-zinc-500">
-            0{idx + 1} / 0{items.length}
-          </span>
-          <button
-            type="button"
-            onClick={prev}
-            aria-label={`Previous ${current.track} project`}
-            className="flex h-6 w-6 items-center justify-center rounded border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label={`Next ${current.track} project`}
-            className="flex h-6 w-6 items-center justify-center rounded border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
-          >
-            <ChevronRight className="h-3.5 w-3.5" />
-          </button>
+              onClick={prev}
+              aria-label={`Previous ${current.track} project`}
+              className="flex h-6 w-6 items-center justify-center rounded border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label={`Next ${current.track} project`}
+              className="flex h-6 w-6 items-center justify-center rounded border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
