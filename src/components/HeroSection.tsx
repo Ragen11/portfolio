@@ -144,21 +144,6 @@ function HeroFeaturedCard({
       onMouseLeave={() => setPaused(false)}
       className="w-full max-w-[460px] overflow-hidden rounded-xl border border-zinc-700/80 bg-[#202023] text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors hover:border-zinc-500"
     >
-      {/* Top 5-second auto-advance progress bar */}
-      <div className="h-[2px] w-full bg-zinc-800">
-        {!paused ? (
-          <motion.div
-            key={`${current.slug}-progress`}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: AUTO_ROTATE_MS / 1000, ease: "linear" }}
-            className="h-full origin-left bg-zinc-300"
-          />
-        ) : (
-          <div className="h-full w-full bg-zinc-500/70" />
-        )}
-      </div>
-
       {/* Edge-to-Edge Enlarged Project Preview Image */}
       <AnimatePresence mode="wait">
         <motion.div
