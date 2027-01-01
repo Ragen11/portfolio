@@ -16,10 +16,11 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TECH_ITEMS, type TechItem } from "./TechLogos";
 
 const HALF_TRACK = [...TECH_ITEMS, ...TECH_ITEMS];
+const AUTO_ROTATE_MS = 5000;
 
 interface ActivePopup {
   item: TechItem;
@@ -62,6 +63,30 @@ const LEFT_FEATURED: HeroFeaturedItem[] = [
     impact: "Table QR ordering + live staff queue & CSV export",
     image: "/images/cafe-order-preview.jpg",
   },
+  {
+    slug: "speakup-english-ai",
+    track: "Product & Web",
+    period: "Jun 2026",
+    title: "SpeakUp AI English App",
+    impact: "Next.js 16 + Groq LLM voice practice & TOEFL prep",
+    image: "/images/speakup-preview.png",
+  },
+  {
+    slug: "mypertamina-improvement",
+    track: "UI/UX Design",
+    period: "Jul – Sep 2024",
+    title: "MyPertamina Improvement",
+    impact: "Hacktiv8 case study • E-Voucher onboarding & SPBU list",
+    image: "/images/mypertamina-preview.png",
+  },
+  {
+    slug: "tripease-hotel-booking",
+    track: "UI/UX Design",
+    period: "Jul – Aug 2024",
+    title: "TripEase Hotel Booking",
+    impact: "Mobile booking UX with map view & Figma design system",
+    image: "/images/tripease-preview.png",
+  },
 ];
 
 const RIGHT_FEATURED: HeroFeaturedItem[] = [
@@ -81,6 +106,14 @@ const RIGHT_FEATURED: HeroFeaturedItem[] = [
     impact: "259K clean rows • Star Schema & Power BI dashboard",
     image: "/images/airbnb-dashboard-thumb.png",
   },
+  {
+    slug: "used-car-price-prediction",
+    track: "Data & AI",
+    period: "Jun 2025",
+    title: "Used Car Price Prediction",
+    impact: "XGBoost regression model deployed in interactive Streamlit UI",
+    image: "/images/uasds-car-price.svg",
+  },
 ];
 
 function HeroFeaturedCard({
@@ -91,80 +124,126 @@ function HeroFeaturedCard({
   align?: "left" | "right";
 }) {
   const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
   const current = items[idx];
 
   const prev = () => setIdx((i) => (i - 1 + items.length) % items.length);
   const next = () => setIdx((i) => (i + 1) % items.length);
 
+  useEffect(() => {
+    if (paused || items.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      setIdx((i) => (i + 1) % items.length);
+    }, AUTO_ROTATE_MS);
+    return () => window.clearTimeout(timer);
+  }, [idx, paused, items.length]);
+
   return (
-    <div className="w-full max-w-[330px] rounded-2xl border border-zinc-700/80 bg-[#323236]/85 p-3.5 text-left shadow-xl backdrop-blur-md transition-colors hover:border-zinc-500">
-      {/* Card Header + Switcher */}
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-white" />
-          <span>{current.track}</span>
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="w-full max-w-[460px] overflow-hidden rounded-xl border border-zinc-700/80 bg-[#202023] text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors hover:border-zinc-500"
+    >
+      {/* Top 5-second auto-advance progress bar */}
+      <div className="h-[2px] w-full bg-zinc-800">
+        {!paused ? (
+          <motion.div
+            key={`${current.slug}-progress`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: AUTO_ROTATE_MS / 1000, ease: "linear" }}
+            className="h-full origin-left bg-zinc-300"
+          />
+        ) : (
+          <div className="h-full w-full bg-zinc-500/70" />
+        )}
+      </div>
+
+      {/* Edge-to-Edge Enlarged Project Preview Image */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.slug}
+          initial={{ opacity: 0, x: align === "left" ? -10 : 10 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: align === "left" ? 10 : -10 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Link href={`/projects/${current.slug}`} className="group block">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
+              <img
+                src={current.image}
+                alt={current.title}
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+
+            {/* Clean Editorial Caption Area (No AI dot badge) */}
+            <div className="border-t border-zinc-800 px-4 pt-3.5 pb-3">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400">
+                <span className="font-semibold uppercase tracking-[0.14em] text-zinc-300">
+                  {current.track}
+                </span>
+                <span>{current.period}</span>
+              </div>
+
+              <div className="mt-1.5 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="truncate text-base font-bold tracking-tight text-white transition-colors group-hover:text-zinc-200">
+                    {current.title}
+                  </h3>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
+                    {current.impact}
+                  </p>
+                </div>
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800/70 text-zinc-200 transition-all group-hover:border-white group-hover:bg-white group-hover:text-[#202023]">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Minimal Footer Controls: Clickable Slide Dashes + Prev/Next */}
+      <div className="flex items-center justify-between border-t border-zinc-800/90 bg-[#1b1b1e] px-4 py-2">
+        <div className="flex items-center gap-1.5">
+          {items.map((item, i) => (
+            <button
+              key={item.slug}
+              type="button"
+              onClick={() => setIdx(i)}
+              aria-label={`Show ${item.title}`}
+              className={`h-1 rounded-full transition-all duration-300 ${
+                i === idx
+                  ? "w-6 bg-white"
+                  : "w-2 bg-zinc-700 hover:bg-zinc-500"
+              }`}
+            />
+          ))}
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="mr-1 font-mono text-[10px] text-zinc-500">
-            0{idx + 1}/0{items.length}
+          <span className="mr-1.5 font-mono text-[10px] text-zinc-500">
+            0{idx + 1} / 0{items.length}
           </span>
           <button
             type="button"
             onClick={prev}
-            aria-label={`Previous ${current.track} highlight`}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
+            aria-label={`Previous ${current.track} project`}
+            className="flex h-6 w-6 items-center justify-center rounded border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={next}
-            aria-label={`Next ${current.track} highlight`}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
+            aria-label={`Next ${current.track} project`}
+            className="flex h-6 w-6 items-center justify-center rounded border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
-
-      {/* Animated Card Body */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.slug}
-          initial={{ opacity: 0, x: align === "left" ? -8 : 8 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: align === "left" ? 8 : -8 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Link href={`/projects/${current.slug}`} className="group block">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-zinc-700/70 bg-zinc-900">
-              <img
-                src={current.image}
-                alt={current.title}
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-            </div>
-
-            <div className="mt-3 flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] font-medium text-zinc-400">
-                  {current.period}
-                </p>
-                <h3 className="mt-0.5 truncate text-sm font-bold tracking-tight text-white transition-colors group-hover:text-zinc-200">
-                  {current.title}
-                </h3>
-                <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
-                  {current.impact}
-                </p>
-              </div>
-              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition-all group-hover:border-white group-hover:bg-white group-hover:text-[#292929]">
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </span>
-            </div>
-          </Link>
-        </motion.div>
-      </AnimatePresence>
     </div>
   );
 }
@@ -261,7 +340,7 @@ export function HeroSection() {
       </span>
 
       {/* Main Editorial Hero Composition */}
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-14 md:pt-20">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-6 pt-14 md:pt-20 lg:px-10">
         {/* Top Centered Editorial Name & Role Subtitle */}
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
@@ -302,8 +381,8 @@ export function HeroSection() {
           </motion.p>
         </div>
 
-        {/* 3-Column Balanced Editorial Stage: Left Featured Card | Centered Portrait | Right Featured Card */}
-        <div className="mt-8 grid items-end gap-8 lg:mt-6 lg:grid-cols-[1fr_minmax(340px,410px)_1fr] lg:gap-6">
+        {/* 3-Column Balanced Editorial Stage: Enlarged Left Showcase | Centered Portrait | Enlarged Right Showcase */}
+        <div className="mt-8 grid items-end gap-8 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(290px,375px)_minmax(0,1fr)] lg:gap-8">
           {/* Left Side: Featured Product & Web Highlight + Primary CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -370,8 +449,8 @@ export function HeroSection() {
                 width={869}
                 height={1159}
                 priority
-                sizes="(max-width: 640px) 320px, (max-width: 1024px) 390px, 410px"
-                className="relative z-10 h-auto w-full max-w-[320px] select-none object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.55)] sm:max-w-[380px] lg:max-w-[410px]"
+                sizes="(max-width: 640px) 320px, (max-width: 1024px) 360px, 375px"
+                className="relative z-10 h-auto w-full max-w-[320px] select-none object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.55)] sm:max-w-[360px] lg:max-w-[375px]"
               />
             </div>
           </motion.div>
